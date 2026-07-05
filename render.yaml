@@ -1,0 +1,10 @@
+# CD (Slide 8): Render watches the main branch of the GitHub repo.
+# Every time a PR merges to main, Render pulls the code, builds it,
+# and deploys it automatically — that's Continuous Deployment.
+services:
+  - type: web
+    name: hello-world-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
