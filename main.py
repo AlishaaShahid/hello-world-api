@@ -59,6 +59,14 @@ def create_intern(intern: Intern):
     }
 
 
+# Bonus: GET /health — a "health check". Deploy platforms ping this
+# to know the server is alive. Added via a feature branch + PR to
+# demonstrate the real workflow (Slide 7).
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
 # 5. GET /todos — a LIST of resources (what most real endpoints return)
 TODOS = [
     {"id": 1, "task": "Pick up a Jira ticket", "done": True},
